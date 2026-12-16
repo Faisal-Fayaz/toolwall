@@ -27,7 +27,7 @@ jobs:
           node-version: 22
       # The fixture server imports the MCP SDK from this repo's deps.
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - uses: Faisal-Fayaz/tooldrift@v0.2.0
+      - uses: Faisal-Fayaz/tooldrift@v0.3.0
         with:
           server-command: "node test/fixtures/fs-upstream.mjs"
           baseline: .tooldrift/baseline.json
