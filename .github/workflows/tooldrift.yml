@@ -1,0 +1,36 @@
+name: tooldrift drift (dogfood)
+
+# Dogfooding tooldrift on toolwall's fs-upstream fixture server: if the
+# fixture's advertised surface changes, this says exactly what changed
+# instead of a mysterious policy-test failure. Weekly schedule + issue
+# creation covers the "watch it while it drifts" pattern.
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '37 7 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The fixture server imports the MCP SDK from this repo's deps.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: Faisal-Fayaz/tooldrift@v0.2.0
+        with:
+          server-command: "node test/fixtures/fs-upstream.mjs"
+          baseline: .tooldrift/baseline.json
+          fail-on: high
+          comment-on-pr: "true"
+          issue-on-drift: "true"

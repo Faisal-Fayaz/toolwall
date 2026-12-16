@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "tool": "tooldrift",
+  "capturedAt": "2026-12-16T13:30:40.502Z",
+  "command": "node test/fixtures/fs-upstream.mjs",
+  "server": {
+    "name": "fs-fixture",
+    "version": "1.0.0"
+  },
+  "instructions": null,
+  "tools": [
+    {
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "description": "Fetch a URL",
+      "inputSchema": {
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "name": "fetch_url"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Delete the account",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "nuke_everything"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "description": "Read a file",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "read_file"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Write a file",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "write_file"
+    }
+  ],
+  "prompts": [],
+  "resources": [],
+  "approval": null,
+  "surfaceHash": "eba2727d07f03c958c00974d58c30cd923efdbb6e853b6ca9ae186eedee00e18",
+  "contentHash": "cb243cfb4c8102d0a72e9ac7eae9e8569ed4a1dea74f5d144852a4759b12f6a3"
+}
