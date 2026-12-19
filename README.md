@@ -502,3 +502,9 @@ without publishing.
 
 `docs/M0.md` records the spike that de-risked the Rego/Wasm path, including the
 Rego v1 and Wasm-runtime gotchas that shaped the implementation.
+
+## Related MCP security tools
+
+- [`canary`](https://github.com/Faisal-Fayaz/canary) — static & probe risk scanner before your agent trusts an MCP server.
+- [`tooldrift`](https://github.com/Faisal-Fayaz/tooldrift) — semantic drift reports when an MCP server's `tools/list` changes.
+- [`blackbox`](https://github.com/Faisal-Fayaz/blackbox) — flight recorder, fork-and-resume replay harness, and taint lineage auditor (supports `blackbox export-toolwall` and live `--policy-cmd` evaluation via `toolwall`'s `PolicyEngine`).
